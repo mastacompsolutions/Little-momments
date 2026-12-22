@@ -4,18 +4,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7b2948">
+<meta name="theme-color" content="#14251d">
 
-<title>Little Moments | Beautiful Memories</title>
+<title>A Christmas Surprise Just for You ❤️ | Little Moments</title>
 
-<meta name="description" content="Create a beautiful little surprise for someone special. Little Moments by Mashenoverse Enterprise Ltd.">
+<meta name="description" content="Someone special has created a beautiful Christmas surprise for you. Open it with Little Moments by Mashenoverse Enterprise Ltd.">
+
+<!-- Social media preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Moments">
+<meta property="og:title" content="A Christmas Surprise Just for You 🎄">
+<meta property="og:description" content="Someone special has prepared a little Christmas surprise for you. Open it and spread some Christmas joy!">
+<meta property="og:url" content="https://moments.mastacompsolutions.co.ke/">
+<meta property="og:image" content="https://moments.mastacompsolutions.co.ke/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little Moments Christmas surprise">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Christmas Surprise Just for You 🎄">
+<meta name="twitter:description" content="Someone special has prepared a little Christmas surprise for you.">
+<meta name="twitter:image" content="https://moments.mastacompsolutions.co.ke/share-card.png">
 
 <style>
 :root {
-  --wine: #7b2948;
-  --rose: #f7e8ed;
-  --ink: #30232a;
-  --muted: #75666d;
+  --green: #173d2b;
+  --deep: #10291e;
+  --red: #a52836;
+  --gold: #d9ad58;
+  --cream: #fffaf0;
+  --muted: #746b61;
 }
 
 * {
@@ -25,15 +43,15 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(145deg, #fffaf7, #f9edf1);
-  color: var(--ink);
+  background: linear-gradient(145deg, #fdf8ed, #f2e8d9);
+  color: #302b25;
   font-family: Arial, sans-serif;
   line-height: 1.6;
 }
 
 main {
-  width: min(720px, calc(100% - 32px));
-  margin: 40px auto;
+  width: min(720px, calc(100% - 30px));
+  margin: 35px auto;
 }
 
 .brand {
@@ -42,9 +60,9 @@ main {
 }
 
 .brand h1 {
-  color: var(--wine);
+  color: var(--green);
   font-family: Georgia, serif;
-  font-size: 44px;
+  font-size: 45px;
   margin: 5px 0;
 }
 
@@ -54,7 +72,7 @@ main {
 }
 
 .eyebrow {
-  color: var(--wine);
+  color: var(--red);
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 3px;
@@ -63,15 +81,16 @@ main {
 
 .card {
   background: white;
-  border: 1px solid #f0dce3;
+  border: 1px solid #e9ddc8;
   border-radius: 22px;
   padding: 30px;
-  box-shadow: 0 15px 45px #60243a12;
+  box-shadow: 0 15px 45px #33251a12;
 }
 
 h2 {
   font-family: Georgia, serif;
-  font-size: 27px;
+  font-size: 28px;
+  color: var(--green);
 }
 
 p {
@@ -87,13 +106,19 @@ label {
 input, select {
   width: 100%;
   padding: 13px;
-  border: 1px solid #e6cdd6;
+  border: 1px solid #ded3c3;
   border-radius: 10px;
   font-size: 16px;
+  background: white;
+}
+
+input:focus, select:focus {
+  outline: 3px solid #e9e0cb;
+  border-color: var(--green);
 }
 
 button, .button {
-  background: var(--wine);
+  background: var(--green);
   color: white;
   padding: 13px 20px;
   border: none;
@@ -106,8 +131,8 @@ button, .button {
 }
 
 button.secondary {
-  background: var(--rose);
-  color: var(--wine);
+  background: #f5eadb;
+  color: var(--green);
 }
 
 .actions {
@@ -118,8 +143,8 @@ button.secondary {
 }
 
 .note {
-  background: #fff7e9;
-  border: 1px solid #f1dfbd;
+  background: #fff8e8;
+  border: 1px solid #e9d7a8;
   border-radius: 10px;
   padding: 12px;
   margin-top: 18px;
@@ -138,13 +163,15 @@ button.secondary {
 
 .heart {
   font-size: 55px;
+  color: var(--red);
 }
 
 .message {
   font-family: Georgia, serif;
   font-size: clamp(27px, 6vw, 40px);
-  color: var(--wine);
+  color: var(--red);
   margin: 20px 0;
+  line-height: 1.3;
 }
 
 footer {
@@ -152,6 +179,19 @@ footer {
   font-size: 12px;
   color: var(--muted);
   padding: 25px;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    radial-gradient(#fff 2px, transparent 2px),
+    radial-gradient(#d5b36e 1px, transparent 1px);
+  background-size: 65px 65px, 105px 105px;
+  background-position: 0 0, 35px 40px;
+  z-index: -1;
 }
 
 @media(max-width: 500px) {
@@ -168,109 +208,155 @@ footer {
 
 <body>
 
+<div class="snow"></div>
+
 <main>
 
 <section class="brand">
-  <div style="font-size:32px">✦</div>
-  <div class="eyebrow">A little something for someone special</div>
-  <h1>Little Moments</h1>
+
+  <div style="font-size:35px">🎄</div>
+
+  <div class="eyebrow">
+    A little Christmas magic
+  </div>
+
+  <h1>Little Moments ❤️</h1>
+
   <p>Small gestures. Beautiful memories.</p>
+
 </section>
+
+<!-- CHRISTMAS SURPRISE GENERATOR -->
 
 <section class="card" id="builder">
 
-  <div class="eyebrow">Create a surprise</div>
-  <h2>Make someone's day ❤️</h2>
+  <div class="eyebrow">Spread Christmas joy</div>
+
+  <h2>Create a Christmas Surprise 🎁</h2>
 
   <p>
-    Create a personalised greeting and share a little happiness
-    with someone you care about.
+    Make someone's Christmas extra special with a
+    personalised greeting made straight from the heart.
   </p>
 
   <form id="createForm">
 
-    <label for="recipient">Who is the surprise for?</label>
-    <input id="recipient" maxlength="40"
-      placeholder="Enter their name" required>
+    <label for="recipient">
+      Who is receiving your surprise?
+    </label>
 
-    <label for="sender">Your name</label>
-    <input id="sender" maxlength="40"
-      placeholder="Your name">
+    <input
+      id="recipient"
+      maxlength="40"
+      placeholder="Enter their name"
+      required
+    >
 
-    <label for="occasion">Choose an occasion</label>
-    <select id="occasion">
-      <option>Christmas</option>
-      <option>Birthday</option>
-      <option>Anniversary</option>
-      <option>Thank You</option>
-      <option>Just Because</option>
-    </select>
+    <label for="sender">
+      Who is sending the surprise?
+    </label>
 
-    <label for="vibe">Choose your message style</label>
+    <input
+      id="sender"
+      maxlength="40"
+      placeholder="Your name"
+    >
+
+    <label for="vibe">
+      Choose your Christmas message style
+    </label>
+
     <select id="vibe">
-      <option value="sweet">Sweet</option>
-      <option value="romantic">Romantic</option>
-      <option value="playful">Playful</option>
-      <option value="warm">Warm</option>
+      <option value="sweet">Sweet and Heartwarming ❤️</option>
+      <option value="romantic">Romantic 💕</option>
+      <option value="playful">Fun and Playful 🎅</option>
+      <option value="warm">Warm and Thoughtful ✨</option>
     </select>
 
     <div class="note">
       <strong>Privacy notice:</strong>
-      Share links contain the recipient's name, sender's name
-      and selected greeting settings. Anyone with the link may
-      be able to read these details. Do not enter sensitive
-      personal information.
+      Your share link contains the recipient's name,
+      sender's name and selected message style.
+      Anyone with the link may be able to read these details.
+      Do not include sensitive personal information.
     </div>
 
     <div class="actions">
-      <button type="submit">Create My Surprise ✨</button>
+      <button type="submit">
+        Create My Christmas Surprise 🎄
+      </button>
     </div>
 
   </form>
 
   <div id="result" class="hidden">
 
-    <label for="shareLink">Your surprise link</label>
+    <label for="shareLink">
+      Your Christmas surprise link
+    </label>
+
     <input id="shareLink" readonly>
 
     <div class="actions">
+
       <button type="button" id="copyBtn">
         Copy Link
       </button>
 
-      <a class="button" id="whatsapp"
+      <a
+        class="button"
+        id="whatsapp"
         target="_blank"
-        rel="noopener noreferrer">
-        Share on WhatsApp
+        rel="noopener noreferrer"
+      >
+        Share on WhatsApp ❤️
       </a>
+
     </div>
 
     <p style="font-size:13px">
-      Send your link to someone special!
+      Your Christmas surprise is ready!
+      Share the magic with someone special.
     </p>
 
   </div>
 
 </section>
 
+<!-- CHRISTMAS GREETING REVEAL -->
+
 <section class="card hidden" id="greeting">
 
   <div class="reveal">
 
-    <div class="heart">♡</div>
+    <div style="font-size:48px">🎄</div>
 
-    <div class="eyebrow" id="occasionLabel"></div>
+    <div class="eyebrow">
+      A Christmas surprise for you
+    </div>
 
     <h2 id="hello"></h2>
+
+    <div class="heart">❤️</div>
 
     <div class="message" id="message"></div>
 
     <p id="from"></p>
 
+    <div style="font-size:35px;margin-top:20px">
+      🎁 ✨ 🎅
+    </div>
+
     <div class="actions" style="justify-content:center">
-      <button type="button" class="secondary" id="makeOwn">
-        Create Your Own Surprise
+
+      <button
+        type="button"
+        class="secondary"
+        id="makeOwn"
+      >
+        Create Your Own Christmas Surprise
       </button>
+
     </div>
 
   </div>
@@ -278,64 +364,71 @@ footer {
 </section>
 
 <footer>
-  Little Moments<br>
-  A product by <strong>Mashenoverse Enterprise Ltd</strong><br>
+
+  <strong>Little Moments ❤️</strong><br>
+
+  Small gestures. Beautiful memories.<br>
+
+  A Christmas product by
+  <strong>Mashenoverse Enterprise Ltd</strong><br>
+
   moments.mastacompsolutions.co.ke
+
 </footer>
 
 </main>
 
 <script>
+
 (function() {
 
   const params = new URLSearchParams(location.search);
 
   const recipient = params.get("to");
   const sender = params.get("from") || "Someone special";
-  const occasion = params.get("occasion") || "A little surprise";
   const vibe = params.get("vibe") || "sweet";
 
   const messages = {
 
-    sweet: occasion =>
-      `Wishing you a day filled with ${occasion.toLowerCase()} joy, little surprises and beautiful memories.`,
+    sweet:
+      "Wishing you a Christmas filled with happiness, beautiful memories, laughter and countless reasons to smile. May your heart be full of joy! ❤️",
 
-    romantic: occasion =>
-      `You make ordinary moments feel extraordinary. Sending you all my love this ${occasion.toLowerCase()}.`,
+    romantic:
+      "Having you in my life is one of my greatest gifts. May this Christmas bring you as much happiness as you bring into my world. I love you! ❤️",
 
-    playful: occasion =>
-      `Consider this your official reminder that you're amazing. Now go enjoy your special moment!`,
+    playful:
+      "Santa called! He said someone as amazing as you deserves extra presents, extra happiness and absolutely no boring moments this Christmas! 🎅",
 
-    warm: occasion =>
-      `May your day bring you peace, laughter and all the little things that make life beautiful.`
+    warm:
+      "May the beauty of Christmas fill your home with peace, your heart with love and your days with happiness. Wishing you a truly wonderful Christmas! ✨"
 
   };
 
   const builder = document.getElementById("builder");
   const greeting = document.getElementById("greeting");
 
-  // Display the surprise when someone opens a shared link.
+  // Display the Christmas surprise.
 
   if (recipient) {
 
     builder.classList.add("hidden");
     greeting.classList.remove("hidden");
 
-    document.getElementById("occasionLabel").textContent =
-      occasion;
-
     document.getElementById("hello").textContent =
-      `A little surprise for ${recipient}`;
+      `Merry Christmas, ${recipient}!`;
 
     document.getElementById("message").textContent =
-      (messages[vibe] || messages.sweet)(occasion);
+      messages[vibe] || messages.sweet;
 
     document.getElementById("from").textContent =
-      `With warm wishes, ${sender}`;
+      `With love and warm wishes, ${sender}`;
+
+    document.title =
+      `Merry Christmas, ${recipient}! ❤️ | Little Moments`;
 
   }
 
-  // Create a new surprise link.
+  // Create the shareable Christmas link.
 
   document.getElementById("createForm")
     .addEventListener("submit", function(event) {
@@ -345,62 +438,75 @@ footer {
       const recipientName =
         document.getElementById("recipient").value.trim();
 
-      if (!recipientName) return;
-
       const senderName =
         document.getElementById("sender").value.trim()
         || "Someone special";
 
-      const selectedOccasion =
-        document.getElementById("occasion").value;
-
       const selectedVibe =
         document.getElementById("vibe").value;
 
+      if (!recipientName) return;
+
       const query = new URLSearchParams({
+
         to: recipientName,
         from: senderName,
-        occasion: selectedOccasion,
         vibe: selectedVibe
+
       });
 
       const url =
-        location.origin + location.pathname + "?" + query.toString();
+        location.origin +
+        location.pathname +
+        "?" +
+        query.toString();
 
       document.getElementById("shareLink").value = url;
 
+      const shareText =
+        "🎄❤️ MERRY CHRISTMAS!\n\n" +
+        "I've created a special Christmas surprise just for you.\n\n" +
+        "Open your little Christmas gift here:\n" +
+        url +
+        "\n\n" +
+        "Made with love using Little Moments.\n" +
+        "Small gestures. Beautiful memories.";
+
       document.getElementById("whatsapp").href =
         "https://wa.me/?text=" +
-        encodeURIComponent("I made a little surprise for you: " + url);
+        encodeURIComponent(shareText);
 
       document.getElementById("result")
         .classList.remove("hidden");
 
     });
 
-  // Copy link.
+  // Copy the generated link.
 
   document.getElementById("copyBtn")
     .addEventListener("click", async function() {
 
-      const field = document.getElementById("shareLink");
+      const field =
+        document.getElementById("shareLink");
 
       try {
 
         await navigator.clipboard.writeText(field.value);
-        this.textContent = "Copied!";
+
+        this.textContent = "Copied! ❤️";
 
       } catch(error) {
 
         field.select();
         document.execCommand("copy");
-        this.textContent = "Copied!";
+
+        this.textContent = "Copied! ❤️";
 
       }
 
     });
 
-  // Return to the generator.
+  // Return to the Christmas surprise generator.
 
   document.getElementById("makeOwn")
     .addEventListener("click", function() {
@@ -410,6 +516,7 @@ footer {
     });
 
 })();
+
 </script>
 
 </body>
