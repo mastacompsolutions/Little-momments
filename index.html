@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b2948">
+
+<title>Little Moments | Beautiful Memories</title>
+
+<meta name="description" content="Create a beautiful little surprise for someone special. Little Moments by Mashenoverse Enterprise Ltd.">
+
+<style>
+:root {
+  --wine: #7b2948;
+  --rose: #f7e8ed;
+  --ink: #30232a;
+  --muted: #75666d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fffaf7, #f9edf1);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  width: min(720px, calc(100% - 32px));
+  margin: 40px auto;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.brand h1 {
+  color: var(--wine);
+  font-family: Georgia, serif;
+  font-size: 44px;
+  margin: 5px 0;
+}
+
+.brand p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.eyebrow {
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.card {
+  background: white;
+  border: 1px solid #f0dce3;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 15px 45px #60243a12;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+}
+
+p {
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 16px 0 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e6cdd6;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button, .button {
+  background: var(--wine);
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button.secondary {
+  background: var(--rose);
+  color: var(--wine);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.note {
+  background: #fff7e9;
+  border: 1px solid #f1dfbd;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: #735a30;
+}
+
+.hidden {
+  display: none;
+}
+
+.reveal {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.heart {
+  font-size: 55px;
+}
+
+.message {
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 6vw, 40px);
+  color: var(--wine);
+  margin: 20px 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 25px;
+}
+
+@media(max-width: 500px) {
+  .card {
+    padding: 22px;
+  }
+
+  .brand h1 {
+    font-size: 36px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<section class="brand">
+  <div style="font-size:32px">✦</div>
+  <div class="eyebrow">A little something for someone special</div>
+  <h1>Little Moments</h1>
+  <p>Small gestures. Beautiful memories.</p>
+</section>
+
+<section class="card" id="builder">
+
+  <div class="eyebrow">Create a surprise</div>
+  <h2>Make someone's day ❤️</h2>
+
+  <p>
+    Create a personalised greeting and share a little happiness
+    with someone you care about.
+  </p>
+
+  <form id="createForm">
+
+    <label for="recipient">Who is the surprise for?</label>
+    <input id="recipient" maxlength="40"
+      placeholder="Enter their name" required>
+
+    <label for="sender">Your name</label>
+    <input id="sender" maxlength="40"
+      placeholder="Your name">
+
+    <label for="occasion">Choose an occasion</label>
+    <select id="occasion">
+      <option>Christmas</option>
+      <option>Birthday</option>
+      <option>Anniversary</option>
+      <option>Thank You</option>
+      <option>Just Because</option>
+    </select>
+
+    <label for="vibe">Choose your message style</label>
+    <select id="vibe">
+      <option value="sweet">Sweet</option>
+      <option value="romantic">Romantic</option>
+      <option value="playful">Playful</option>
+      <option value="warm">Warm</option>
+    </select>
+
+    <div class="note">
+      <strong>Privacy notice:</strong>
+      Share links contain the recipient's name, sender's name
+      and selected greeting settings. Anyone with the link may
+      be able to read these details. Do not enter sensitive
+      personal information.
+    </div>
+
+    <div class="actions">
+      <button type="submit">Create My Surprise ✨</button>
+    </div>
+
+  </form>
+
+  <div id="result" class="hidden">
+
+    <label for="shareLink">Your surprise link</label>
+    <input id="shareLink" readonly>
+
+    <div class="actions">
+      <button type="button" id="copyBtn">
+        Copy Link
+      </button>
+
+      <a class="button" id="whatsapp"
+        target="_blank"
+        rel="noopener noreferrer">
+        Share on WhatsApp
+      </a>
+    </div>
+
+    <p style="font-size:13px">
+      Send your link to someone special!
+    </p>
+
+  </div>
+
+</section>
+
+<section class="card hidden" id="greeting">
+
+  <div class="reveal">
+
+    <div class="heart">♡</div>
+
+    <div class="eyebrow" id="occasionLabel"></div>
+
+    <h2 id="hello"></h2>
+
+    <div class="message" id="message"></div>
+
+    <p id="from"></p>
+
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="secondary" id="makeOwn">
+        Create Your Own Surprise
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  Little Moments<br>
+  A product by <strong>Mashenoverse Enterprise Ltd</strong><br>
+  moments.mastacompsolutions.co.ke
+</footer>
+
+</main>
+
+<script>
+(function() {
+
+  const params = new URLSearchParams(location.search);
+
+  const recipient = params.get("to");
+  const sender = params.get("from") || "Someone special";
+  const occasion = params.get("occasion") || "A little surprise";
+  const vibe = params.get("vibe") || "sweet";
+
+  const messages = {
+
+    sweet: occasion =>
+      `Wishing you a day filled with ${occasion.toLowerCase()} joy, little surprises and beautiful memories.`,
+
+    romantic: occasion =>
+      `You make ordinary moments feel extraordinary. Sending you all my love this ${occasion.toLowerCase()}.`,
+
+    playful: occasion =>
+      `Consider this your official reminder that you're amazing. Now go enjoy your special moment!`,
+
+    warm: occasion =>
+      `May your day bring you peace, laughter and all the little things that make life beautiful.`
+
+  };
+
+  const builder = document.getElementById("builder");
+  const greeting = document.getElementById("greeting");
+
+  // Display the surprise when someone opens a shared link.
+
+  if (recipient) {
+
+    builder.classList.add("hidden");
+    greeting.classList.remove("hidden");
+
+    document.getElementById("occasionLabel").textContent =
+      occasion;
+
+    document.getElementById("hello").textContent =
+      `A little surprise for ${recipient}`;
+
+    document.getElementById("message").textContent =
+      (messages[vibe] || messages.sweet)(occasion);
+
+    document.getElementById("from").textContent =
+      `With warm wishes, ${sender}`;
+
+  }
+
+  // Create a new surprise link.
+
+  document.getElementById("createForm")
+    .addEventListener("submit", function(event) {
+
+      event.preventDefault();
+
+      const recipientName =
+        document.getElementById("recipient").value.trim();
+
+      if (!recipientName) return;
+
+      const senderName =
+        document.getElementById("sender").value.trim()
+        || "Someone special";
+
+      const selectedOccasion =
+        document.getElementById("occasion").value;
+
+      const selectedVibe =
+        document.getElementById("vibe").value;
+
+      const query = new URLSearchParams({
+        to: recipientName,
+        from: senderName,
+        occasion: selectedOccasion,
+        vibe: selectedVibe
+      });
+
+      const url =
+        location.origin + location.pathname + "?" + query.toString();
+
+      document.getElementById("shareLink").value = url;
+
+      document.getElementById("whatsapp").href =
+        "https://wa.me/?text=" +
+        encodeURIComponent("I made a little surprise for you: " + url);
+
+      document.getElementById("result")
+        .classList.remove("hidden");
+
+    });
+
+  // Copy link.
+
+  document.getElementById("copyBtn")
+    .addEventListener("click", async function() {
+
+      const field = document.getElementById("shareLink");
+
+      try {
+
+        await navigator.clipboard.writeText(field.value);
+        this.textContent = "Copied!";
+
+      } catch(error) {
+
+        field.select();
+        document.execCommand("copy");
+        this.textContent = "Copied!";
+
+      }
+
+    });
+
+  // Return to the generator.
+
+  document.getElementById("makeOwn")
+    .addEventListener("click", function() {
+
+      location.href = location.pathname;
+
+    });
+
+})();
+</script>
+
+</body>
+</html>
