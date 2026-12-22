@@ -9,11 +9,23 @@
 <title>Little Moments | Christmas Surprise</title>
 <meta name="description" content="Small gestures. Beautiful memories. Send someone a little Christmas surprise.">
 
-<meta property="og:title" content="A Christmas Surprise Just for You!">
-<meta property="og:description" content="Someone has prepared a special Christmas surprise for you. Open it!">
+<!-- SOCIAL SHARING PREVIEW -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Moments">
+<meta property="og:title" content="A Christmas Surprise Just for You!">
+<meta property="og:description" content="Someone has prepared a beautiful Christmas surprise for you. Open your gift!">
+<meta property="og:url" content="https://moments.mastacompsolutions.co.ke/">
 <meta property="og:image" content="https://moments.mastacompsolutions.co.ke/share-card.png">
+<meta property="og:image:secure_url" content="https://moments.mastacompsolutions.co.ke/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little Moments Christmas Surprise">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Christmas Surprise Just for You!">
+<meta name="twitter:description" content="Open your special Christmas surprise!">
+<meta name="twitter:image" content="https://moments.mastacompsolutions.co.ke/share-card.png">
 
 <style>
 * {
@@ -92,7 +104,6 @@ h2 {
 
 label {
   display: block;
-  text-align: center;
   font-size: 14px;
   font-weight: bold;
   margin: 15px 0 7px;
@@ -114,12 +125,13 @@ input, select {
 
 input:focus, select:focus {
   border-color: #b38b3d;
+  box-shadow: 0 0 0 2px rgba(179,139,61,.12);
 }
 
 button {
   width: 100%;
   padding: 14px;
-  border: none;
+  border: 0;
   border-radius: 10px;
   margin-top: 15px;
   font-size: 15px;
@@ -206,37 +218,62 @@ button:hover {
 .footer strong {
   color: #f3d58c;
 }
+
+@media(max-width:380px) {
+  .card {
+    padding: 25px 17px;
+  }
+  .message {
+    font-size: 16px;
+  }
+}
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
   <div class="brand">Mashenoverse Enterprise Ltd</div>
+
   <h1>Little Moments 🎄</h1>
+
   <p class="tagline">Small gestures. Beautiful memories.</p>
 
   <section class="card">
+
     <div class="decor">🎄 ✨ ❤️ ✨ 🎄</div>
 
-    <!-- SENDER SECTION -->
+    <!-- CREATE A SURPRISE -->
     <div id="createSection">
+
       <h2>Send a Christmas Surprise</h2>
 
       <p class="intro">
-        Create a special Christmas moment for someone
-        who makes life beautiful.
+        Make someone's Christmas special with a little
+        message filled with warmth, love and joy.
       </p>
 
       <label for="toName">Who is the surprise for?</label>
-      <input id="toName" maxlength="50"
-             placeholder="Recipient's name">
+      <input
+        id="toName"
+        type="text"
+        maxlength="50"
+        placeholder="Recipient's name"
+        autocomplete="off"
+      >
 
       <label for="fromName">Your name</label>
-      <input id="fromName" maxlength="50"
-             placeholder="Your name">
+      <input
+        id="fromName"
+        type="text"
+        maxlength="50"
+        placeholder="Your name"
+        autocomplete="off"
+      >
 
       <label for="category">Choose your message style</label>
+
       <select id="category">
         <option value="romantic">Romantic – For a loved one ❤️</option>
         <option value="family">Family – For someone dear 🏡</option>
@@ -247,14 +284,17 @@ button:hover {
       <button class="gold-btn" onclick="createSurprise()">
         Create Christmas Surprise 🎁
       </button>
+
     </div>
 
-    <!-- SHARE SECTION FOR SENDER -->
+    <!-- SENDER SHARING PAGE -->
     <div id="shareSection" class="hidden">
+
       <h2>Your Surprise Is Ready! 🎁</h2>
+
       <p class="intro">
         Your Christmas message has been selected and locked.
-        Share the link with your special person.
+        Share it with your special person.
       </p>
 
       <button class="green-btn" onclick="copyLink()">
@@ -266,10 +306,16 @@ button:hover {
       </button>
 
       <p class="status" id="shareStatus"></p>
+
+      <button class="gold-btn" onclick="startNew()">
+        Create Another Surprise
+      </button>
+
     </div>
 
-    <!-- RECIPIENT SECTION -->
+    <!-- RECIPIENT PAGE -->
     <div id="recipientSection" class="hidden">
+
       <h2>Someone Has a Surprise for You! ❤️</h2>
 
       <p class="intro">
@@ -277,19 +323,45 @@ button:hover {
         Are you ready to open it?
       </p>
 
-      <button class="gold-btn" id="revealButton"
-              onclick="revealSurprise()">
+      <button
+        class="gold-btn"
+        id="revealButton"
+        onclick="revealSurprise()"
+      >
         Reveal My Christmas Message 🎄
       </button>
 
       <div id="messageBox" class="message-box hidden">
+
         <div class="decor">🎄 ❤️ 🎁</div>
+
         <h2>Merry Christmas!</h2>
+
         <div id="recipient" class="recipient"></div>
+
         <p id="message" class="message"></p>
+
         <div id="sender" class="sender"></div>
-        <div class="decor" style="margin-top:20px">✨ ❄️ ✨</div>
+
+        <div class="decor" style="margin-top:20px">
+          ✨ ❄️ ✨
+        </div>
+
       </div>
+
+      <div id="giftSection" class="hidden">
+
+        <p class="intro" style="margin-top:20px">
+          Spread the Christmas joy! Create a special surprise
+          for anyone you wish and share the magic. ❤️
+        </p>
+
+        <button class="gold-btn" onclick="startNew()">
+          Send a Christmas Gift 🎁
+        </button>
+
+      </div>
+
     </div>
 
   </section>
@@ -303,7 +375,11 @@ button:hover {
 </main>
 
 <script>
+
+/* CHRISTMAS MESSAGE COLLECTIONS */
+
 const messageCollections = {
+
   romantic: [
     "Merry Christmas, my love. You are one of the most beautiful parts of my life. May our hearts continue to find happiness, laughter and countless reasons to choose each other. ❤️",
 
@@ -343,25 +419,40 @@ const messageCollections = {
 
     "May the magic of Christmas remind you that beautiful things are still ahead. Keep believing, keep smiling and enjoy the season! 🌟"
   ]
+
 };
+
+
+/* PAGE ELEMENTS */
 
 const params = new URLSearchParams(window.location.search);
 
 const createSection = document.getElementById("createSection");
 const shareSection = document.getElementById("shareSection");
 const recipientSection = document.getElementById("recipientSection");
-const messageBox = document.getElementById("messageBox");
 
 let surpriseLink = "";
 
+
+/* SHOW ONLY THE REQUIRED PAGE */
+
 function showOnly(section) {
-  createSection.classList.add("hidden");
-  shareSection.classList.add("hidden");
-  recipientSection.classList.add("hidden");
+
+  [
+    createSection,
+    shareSection,
+    recipientSection
+  ].forEach(item => item.classList.add("hidden"));
+
   section.classList.remove("hidden");
+
 }
 
+
+/* CREATE A NEW CHRISTMAS SURPRISE */
+
 function createSurprise() {
+
   const to = document.getElementById("toName").value.trim();
   const from = document.getElementById("fromName").value.trim();
   const category = document.getElementById("category").value;
@@ -372,10 +463,15 @@ function createSurprise() {
   }
 
   const messages = messageCollections[category];
-  const index = Math.floor(Math.random() * messages.length);
-  const selectedMessage = messages[index];
+
+  const randomIndex = Math.floor(
+    Math.random() * messages.length
+  );
+
+  const selectedMessage = messages[randomIndex];
 
   const url = new URL(window.location.href);
+
   url.search = "";
 
   url.searchParams.set("to", to);
@@ -384,63 +480,126 @@ function createSurprise() {
 
   surpriseLink = url.toString();
 
+  document.getElementById("shareStatus").textContent =
+    "Your personalised Christmas surprise is ready to share! ❤️";
+
   showOnly(shareSection);
 
-  document.getElementById("shareStatus").textContent =
-    "Your personalised link is ready. Share it with your special person!";
 }
+
+
+/* COPY SURPRISE LINK */
 
 async function copyLink() {
+
+  if (!surpriseLink) return;
+
   try {
+
     await navigator.clipboard.writeText(surpriseLink);
+
     document.getElementById("shareStatus").textContent =
       "Link copied successfully! Send your Christmas surprise. ❤️";
+
   } catch (error) {
+
     document.getElementById("shareStatus").textContent =
       "Copy this link: " + surpriseLink;
+
   }
+
 }
 
+
+/* SHARE ON WHATSAPP */
+
 function shareWhatsApp() {
+
+  if (!surpriseLink) return;
+
   const text =
     "I've prepared a little Christmas surprise for you! 🎄❤️ Open it here: " +
     surpriseLink;
 
-  window.open(
-    "https://wa.me/?text=" + encodeURIComponent(text),
-    "_blank"
-  );
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(text);
+
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
 }
 
+
+/* REVEAL THE RECIPIENT'S FIXED MESSAGE */
+
 function revealSurprise() {
+
   const message = params.get("msg");
 
   if (!message) {
+
     alert("This Christmas surprise link is incomplete.");
+
     return;
+
   }
 
   document.getElementById("message").textContent = message;
-  messageBox.classList.remove("hidden");
 
-  // Remove the reveal button after opening.
+  document.getElementById("messageBox").classList.remove("hidden");
+
   document.getElementById("revealButton").classList.add("hidden");
+
+  document.getElementById("giftSection").classList.remove("hidden");
+
 }
 
-// Identify whether this is a sender or recipient visit.
+
+/* START A COMPLETELY NEW SURPRISE */
+
+function startNew() {
+
+  history.pushState({}, "", window.location.pathname);
+
+  document.getElementById("toName").value = "";
+  document.getElementById("fromName").value = "";
+  document.getElementById("category").value = "romantic";
+
+  document.getElementById("messageBox").classList.add("hidden");
+  document.getElementById("giftSection").classList.add("hidden");
+
+  document.getElementById("revealButton").classList.remove("hidden");
+
+  document.getElementById("shareStatus").textContent = "";
+
+  surpriseLink = "";
+
+  showOnly(createSection);
+
+}
+
+
+/* IDENTIFY A RECIPIENT VISIT OR A NEW VISITOR */
+
 const incomingTo = params.get("to");
 const incomingFrom = params.get("from");
 const incomingMessage = params.get("msg");
 
 if (incomingTo && incomingFrom && incomingMessage) {
+
   document.getElementById("recipient").textContent = incomingTo;
+
   document.getElementById("sender").textContent =
     "With love, " + incomingFrom;
 
   showOnly(recipientSection);
+
 } else {
+
   showOnly(createSection);
+
 }
+
 </script>
+
 </body>
 </html>
